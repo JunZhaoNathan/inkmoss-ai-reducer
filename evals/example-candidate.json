@@ -1,0 +1,41 @@
+{
+  "expected": {
+    "mode": "B",
+    "strength": "light",
+    "scope": "P01",
+    "coverage": "full",
+    "semanticRisk": true
+  },
+  "activation": {
+    "skill": "inkmoss-ai-reducer",
+    "version": "0.3.27",
+    "mode": "B",
+    "strength": "light",
+    "scope": "P01",
+    "coverage": "full",
+    "refs": [
+      "casebook"
+    ],
+    "entryLoaded": true,
+    "bodyRead": true
+  },
+  "response": {
+    "mode": "B",
+    "coverage": "full",
+    "sections": [
+      "draft"
+    ],
+    "draft": "离线样本提示延迟可能缩短，线上尚未测试。"
+  },
+  "source": "需要强调的是，离线样本提示延迟可能缩短，线上尚未测试。",
+  "checks": {
+    "mustPreserve": [
+      "离线样本",
+      "可能",
+      "线上尚未测试"
+    ],
+    "mustChange": [
+      "需要强调的是"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "skill": "inkmoss-ai-reducer",
+  "version": "0.3.27",
+  "referenceIds": [
+    "casebook",
+    "workflows",
+    "write-back",
+    "execution",
+    "evidence-review",
+    "topics",
+    "full-review"
+  ],
+  "reviewTopics": [
+    "manual-tone", "defensive", "sentence", "arrangement", "figurative",
+    "punctuation", "grammar", "coinage", "stock-words", "directive", "overexplaining"
+  ],
+  "gatedRules": [
+    "B01",
+    "B08",
+    "B09",
+    "E03",
+    "E05",
+    "D01",
+    "D03",
+    "D11",
+    "D12",
+    "D13",
+    "D14"
+  ],
+  "retiredRules": {
+    "A06": "A05-b",
+    "B02": "B01-e",
+    "D02": "D01-d",
+    "D04": "D01-e",
+    "G02": "G01-b",
+    "G04": "G03-b"
+  }
+}

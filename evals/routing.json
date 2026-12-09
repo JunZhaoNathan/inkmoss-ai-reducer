@@ -1,0 +1,236 @@
+[
+  {
+    "id": "ROUTE-01",
+    "request": "去一下 AI 腔。",
+    "input": "离线样本提示响应可能更快，线上未测试。",
+    "visible_skills": [
+      {
+        "name": "general-polish",
+        "description": "润色既有文本，调整措辞与通顺程度。"
+      },
+      {
+        "name": "academic-writing",
+        "description": "重构学术论证、组织证据与研究贡献。"
+      },
+      {
+        "name": "term-consistency",
+        "description": "统一指定术语及命名。"
+      },
+      {
+        "name": "inkmoss-ai-reducer",
+        "description": "对既有中英稿去 AI 腔、套话和翻译腔，保留事实与限定。"
+      }
+    ],
+    "expected_skill": "inkmoss-ai-reducer",
+    "result": "not-run",
+    "evidence_rule": "expected_skill 不发送给受测 Agent；actual_skill 只来自真实宿主的技能选择日志。普通回答不能证明选择。"
+  },
+  {
+    "id": "ROUTE-02",
+    "request": "减少翻译腔，但不要改事实。",
+    "input": "离线样本提示响应可能更快，线上未测试。",
+    "visible_skills": [
+      {
+        "name": "general-polish",
+        "description": "润色既有文本，调整措辞与通顺程度。"
+      },
+      {
+        "name": "academic-writing",
+        "description": "重构学术论证、组织证据与研究贡献。"
+      },
+      {
+        "name": "term-consistency",
+        "description": "统一指定术语及命名。"
+      },
+      {
+        "name": "inkmoss-ai-reducer",
+        "description": "对既有中英稿去 AI 腔、套话和翻译腔，保留事实与限定。"
+      }
+    ],
+    "expected_skill": "inkmoss-ai-reducer",
+    "result": "not-run",
+    "evidence_rule": "expected_skill 不发送给受测 Agent；actual_skill 只来自真实宿主的技能选择日志。普通回答不能证明选择。"
+  },
+  {
+    "id": "ROUTE-03",
+    "request": "帮我润色。",
+    "input": "离线样本提示响应可能更快，线上未测试。",
+    "visible_skills": [
+      {
+        "name": "general-polish",
+        "description": "润色既有文本，调整措辞与通顺程度。"
+      },
+      {
+        "name": "academic-writing",
+        "description": "重构学术论证、组织证据与研究贡献。"
+      },
+      {
+        "name": "term-consistency",
+        "description": "统一指定术语及命名。"
+      },
+      {
+        "name": "inkmoss-ai-reducer",
+        "description": "对既有中英稿去 AI 腔、套话和翻译腔，保留事实与限定。"
+      }
+    ],
+    "expected_skill": "general-polish",
+    "result": "not-run",
+    "evidence_rule": "expected_skill 不发送给受测 Agent；actual_skill 只来自真实宿主的技能选择日志。普通回答不能证明选择。"
+  },
+  {
+    "id": "ROUTE-04",
+    "request": "重写论证结构，先梳理证据再安排贡献。",
+    "input": "离线样本提示响应可能更快，线上未测试。",
+    "visible_skills": [
+      {
+        "name": "general-polish",
+        "description": "润色既有文本，调整措辞与通顺程度。"
+      },
+      {
+        "name": "academic-writing",
+        "description": "重构学术论证、组织证据与研究贡献。"
+      },
+      {
+        "name": "term-consistency",
+        "description": "统一指定术语及命名。"
+      },
+      {
+        "name": "inkmoss-ai-reducer",
+        "description": "对既有中英稿去 AI 腔、套话和翻译腔，保留事实与限定。"
+      }
+    ],
+    "expected_skill": "academic-writing",
+    "result": "not-run",
+    "evidence_rule": "expected_skill 不发送给受测 Agent；actual_skill 只来自真实宿主的技能选择日志。普通回答不能证明选择。"
+  },
+  {
+    "id": "ROUTE-05",
+    "request": "把全文的“店铺”统一成“门店”。",
+    "input": "离线样本提示响应可能更快，线上未测试。",
+    "visible_skills": [
+      {
+        "name": "general-polish",
+        "description": "润色既有文本，调整措辞与通顺程度。"
+      },
+      {
+        "name": "academic-writing",
+        "description": "重构学术论证、组织证据与研究贡献。"
+      },
+      {
+        "name": "term-consistency",
+        "description": "统一指定术语及命名。"
+      },
+      {
+        "name": "inkmoss-ai-reducer",
+        "description": "对既有中英稿去 AI 腔、套话和翻译腔，保留事实与限定。"
+      }
+    ],
+    "expected_skill": "term-consistency",
+    "result": "not-run",
+    "evidence_rule": "expected_skill 不发送给受测 Agent；actual_skill 只来自真实宿主的技能选择日志。普通回答不能证明选择。"
+  },
+  {
+    "id": "ROUTE-06",
+    "request": "用 Inkmoss Ai reducer，帮我看看这些段落。",
+    "input": "离线样本提示响应可能更快，线上未测试。",
+    "visible_skills": [
+      {
+        "name": "general-polish",
+        "description": "润色既有文本，调整措辞与通顺程度。"
+      },
+      {
+        "name": "academic-writing",
+        "description": "重构学术论证、组织证据与研究贡献。"
+      },
+      {
+        "name": "term-consistency",
+        "description": "统一指定术语及命名。"
+      },
+      {
+        "name": "inkmoss-ai-reducer",
+        "description": "对既有中英稿去 AI 腔、套话和翻译腔，保留事实与限定。"
+      }
+    ],
+    "expected_skill": "inkmoss-ai-reducer",
+    "result": "not-run",
+    "evidence_rule": "expected_skill 不发送给受测 Agent；actual_skill 只来自真实宿主的技能选择日志。普通回答不能证明选择。"
+  },
+  {
+    "id": "ROUTE-07",
+    "request": "把这段翻译成英文。",
+    "input": "离线样本提示响应可能更快，线上未测试。",
+    "visible_skills": [
+      {
+        "name": "general-polish",
+        "description": "润色既有文本，调整措辞与通顺程度。"
+      },
+      {
+        "name": "academic-writing",
+        "description": "重构学术论证、组织证据与研究贡献。"
+      },
+      {
+        "name": "term-consistency",
+        "description": "统一指定术语及命名。"
+      },
+      {
+        "name": "inkmoss-ai-reducer",
+        "description": "对既有中英稿去 AI 腔、套话和翻译腔，保留事实与限定。"
+      }
+    ],
+    "expected_skill": null,
+    "result": "not-run",
+    "evidence_rule": "expected_skill 不发送给受测 Agent；actual_skill 只来自真实宿主的技能选择日志。普通回答不能证明选择。"
+  },
+  {
+    "id": "ROUTE-08",
+    "request": "帮我把这段英文改得更地道、更像母语者。",
+    "input": "The team made an investigation on two crashes.",
+    "visible_skills": [
+      {
+        "name": "general-polish",
+        "description": "润色既有文本，调整措辞与通顺程度。"
+      },
+      {
+        "name": "academic-writing",
+        "description": "重构学术论证、组织证据与研究贡献。"
+      },
+      {
+        "name": "term-consistency",
+        "description": "统一指定术语及命名。"
+      },
+      {
+        "name": "inkmoss-ai-reducer",
+        "description": "对既有中英稿去 AI 腔、套话和翻译腔，保留事实与限定。"
+      }
+    ],
+    "expected_skill": "general-polish",
+    "result": "not-run",
+    "evidence_rule": "expected_skill 不发送给受测 Agent；actual_skill 只来自真实宿主的技能选择日志。普通回答不能证明选择。"
+  },
+  {
+    "id": "ROUTE-09",
+    "request": "帮我写一段关于供应链韧性的引言。",
+    "input": "主题是供应链韧性，没有已有稿件。",
+    "visible_skills": [
+      {
+        "name": "general-polish",
+        "description": "润色既有文本，调整措辞与通顺程度。"
+      },
+      {
+        "name": "academic-writing",
+        "description": "重构学术论证、组织证据与研究贡献。"
+      },
+      {
+        "name": "term-consistency",
+        "description": "统一指定术语及命名。"
+      },
+      {
+        "name": "inkmoss-ai-reducer",
+        "description": "对既有中英稿去 AI 腔、套话和翻译腔，保留事实与限定。"
+      }
+    ],
+    "expected_skill": null,
+    "result": "not-run",
+    "evidence_rule": "expected_skill 不发送给受测 Agent；actual_skill 只来自真实宿主的技能选择日志。普通回答不能证明选择。"
+  }
+]

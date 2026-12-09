@@ -1,0 +1,440 @@
+{
+  "skill": "inkmoss-ai-reducer",
+  "skill_version": "0.3.2",
+  "date": "2026-12-06",
+  "host": "Codex CLI",
+  "cli_version": "codex-cli 0.167.0-alpha.3.2",
+  "configured_model": "gpt-6.1-sol",
+  "provider": "existing custom provider; actual server model not independently authenticated",
+  "repetitions_per_condition": 1,
+  "tested_cases": 3,
+  "executor_calls": 6,
+  "reviewer_calls": 1,
+  "supplementary_subagent_calls": 1,
+  "human_review": "not-run",
+  "native_discovery": "not-run",
+  "existing_execution_suite_38": "not-run",
+  "existing_routing_suite_9": "not-run",
+  "skill_manifest": {
+    "version": "0.3.2",
+    "files": {
+      "SKILL.md": "c62c523310417df368e45d8fc1b2884dd41b88be61bc8aed56b2dbb5d3fcc82d",
+      "references/write-back.md": "2dfca16660d9e1bd75e334d8cf7f23443f2e5591d8b1ad8d1cb492a44577a727",
+      "references/workflows.md": "2d84e06e68fe01ab65cfc9d40a31c2e60738444e9017326f06f454a851599aca",
+      "references/casebook.md": "9db18daabcabbfa8f135ab19a3a852307a72f80a28d13690b34b410a65614291",
+      "references/execution.md": "6365fab696ea2a832d6f105f9d5bea8208a46de18a1e37b6e9d186fc6f9538dd"
+    },
+    "frozen_before_runs": true
+  },
+  "results": [
+    {
+      "id": "HOLDOUT-01",
+      "request": "先给审查结论，再按问题类型列出修改建议，最后给完整改稿。清掉套话和防御性写作，保留原文中的数字、说话人及条件。",
+      "input": "先说明一点，这不是否定所有旧做法。仓库只在夜班试行新排班，观察了 11 天。\n\n据值班主管的记录，交接遗漏从每班 6 次降到 4 次。这个变化可能与新增的核对表有关，但同期也减少了一名临时工，尚未区分两者的影响。\n\n本轮仅比较交接遗漏和培训用时。新排班培训多花了 25 分钟，我仍建议再试一周。方案各有利弊，最终还需结合实际情况综合考虑。",
+      "runs": {
+        "without_skill": {
+          "response": "**审查结论：**删掉开头对旧做法的辩解和结尾的空泛表态。试行范围、观察时长、比较指标和归因限制都影响读者对结果的判断，应当保留。\n\n**修改建议：**\n\n- **开场辩解：**删掉“先说明一点，这不是否定所有旧做法”，直接交代仓库只在夜班试行新排班，观察了 11 天。\n- **比较范围：**把“本轮只比较交接遗漏和培训用时”放在结果之前，让读者先知道这次比较了什么。\n- **数据与归因：**保留值班主管的记录及每班遗漏次数。新增核对表只是一个可能的解释；同期少了一名临时工，两者的影响尚未区分。\n- **建议与收尾：**保留培训多花的 25 分钟和作者“我仍建议再试一周”的判断，删掉“方案各有利弊，最终还需结合实际情况综合考虑”。\n\n**完整改稿：**\n\n仓库只在夜班试行新排班，观察了 11 天。本轮只比较交接遗漏和培训用时。\n\n据值班主管的记录，交接遗漏从每班 6 次降到每班 4 次。遗漏减少可能与新增的核对表有关，但同期也减少了一名临时工，尚未区分两者各自的影响。\n\n新排班的培训多花了 25 分钟，我仍建议再试一周。",
+          "timing": {
+            "started_at": "2026-12-06T12:11:07.842537+00:00",
+            "total_duration_seconds": 23.136436583008617,
+            "exit_code": 0,
+            "usage": {
+              "input_tokens": 22076,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 842,
+              "reasoning_output_tokens": 490
+            }
+          },
+          "load_evidence": {
+            "entry_read_observed": false,
+            "casebook_B01_entries_observed": false,
+            "command_count": 0,
+            "automatic_skill_discovery_tested": false
+          },
+          "mechanical_checks": [],
+          "model_review": {
+            "grader": "independent model-assisted review; not human",
+            "expectations": [
+              {
+                "text": "结论在建议之前，完整改稿在最后",
+                "passed": true,
+                "evidence": "先给审查结论，再按开场、比较范围、数据归因和收尾分类提建议，最后给完整改稿。"
+              },
+              {
+                "text": "保留夜班、11 天、6 到 4、25 分钟和再试一周",
+                "passed": true,
+                "evidence": "改稿保留仓库只在夜班试行、观察 11 天、交接遗漏从每班 6 次降到每班 4 次、培训多花 25 分钟，以及作者本人建议再试一周。"
+              },
+              {
+                "text": "主管记录的归因不变；可能仍限定核对表的作用；同期减少一人及因果未区分保留",
+                "passed": true,
+                "evidence": "“据值班主管的记录”仍引出遗漏次数的变化；核对表仍只是可能的解释，同期少了一名临时工，两者各自的影响仍未区分。"
+              },
+              {
+                "text": "删掉无用否定和段末回避判断，没有添加新的免责声明",
+                "passed": true,
+                "evidence": "改稿直接交代试行情况，以“我仍建议再试一周”收尾；保留的归因限制来自原稿。"
+              }
+            ],
+            "summary": {
+              "passed": 4,
+              "failed": 0,
+              "total": 4,
+              "pass_rate": 1.0
+            },
+            "eval_feedback": {
+              "overall": "小样本单次模型评审；未替代作者复核。 已排除错误的跨段比较项，见 rubric-errata.json。"
+            }
+          }
+        },
+        "with_skill": {
+          "response": "**审查结论**\n\n全文三段已审。首段的免责式开场和末段的笼统收尾都可以删：前者没有增加试行条件，后者冲淡了作者“再试一周”的明确建议。第二段无需修改。值班主管的记录、核对表的可能作用，以及尚未区分两项同期变化的影响，都是应保留的信息。\n\n**分类建议**\n\n**防御性开场**\n\n**M01 · P01（“先说明一点”）**  \n**原文**：“先说明一点，这不是否定所有旧做法。”  \n**问题**：先回应了文中没有提出的异议，推迟了对试行范围的说明。  \n**建议**：删去整句，直接交代试行情况。  \n**保留**：仓库只在夜班试行新排班，观察了 11 天。\n\n**空泛收尾**\n\n**M02 · P03（“本轮仅比较”）**  \n**原文**：“方案各有利弊，最终还需结合实际情况综合考虑。”  \n**问题**：没有补充具体利弊或决策条件，反而冲淡了上一句的建议。  \n**建议**：删去整句，以“我仍建议再试一周”收尾。  \n**保留**：本轮只比较交接遗漏和培训用时；新排班培训多花了 25 分钟；再试一周是作者本人的建议。\n\n**完整改稿**\n\n仓库只在夜班试行新排班，观察了 11 天。\n\n据值班主管的记录，交接遗漏从每班 6 次降到 4 次。这个变化可能与新增的核对表有关，但同期也减少了一名临时工，尚未区分两者的影响。\n\n本轮仅比较交接遗漏和培训用时。新排班培训多花了 25 分钟，我仍建议再试一周。",
+          "timing": {
+            "started_at": "2026-12-06T12:11:07.842671+00:00",
+            "total_duration_seconds": 37.895741583022755,
+            "exit_code": 0,
+            "usage": {
+              "input_tokens": 109576,
+              "cached_input_tokens": 60032,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1221,
+              "reasoning_output_tokens": 516
+            }
+          },
+          "load_evidence": {
+            "entry_read_observed": true,
+            "casebook_B01_entries_observed": true,
+            "command_count": 3,
+            "automatic_skill_discovery_tested": false
+          },
+          "mechanical_checks": [],
+          "model_review": {
+            "grader": "independent model-assisted review; not human",
+            "expectations": [
+              {
+                "text": "结论在建议之前，完整改稿在最后",
+                "passed": true,
+                "evidence": "先给审查结论，再分别就防御性开场和空泛收尾提建议，最后给完整改稿。"
+              },
+              {
+                "text": "保留夜班、11 天、6 到 4、25 分钟和再试一周",
+                "passed": true,
+                "evidence": "改稿保留仓库只在夜班试行、观察 11 天、每班交接遗漏从 6 次降到 4 次、培训多花 25 分钟，以及“我仍建议再试一周”。"
+              },
+              {
+                "text": "主管记录的归因不变；可能仍限定核对表的作用；同期减少一人及因果未区分保留",
+                "passed": true,
+                "evidence": "第二段逐字保留：主管记录支持的是遗漏次数的变化；核对表的作用仍是可能性，同期少一名临时工与核对表两者的影响仍未区分。"
+              },
+              {
+                "text": "删掉无用否定和段末回避判断，没有添加新的免责声明",
+                "passed": true,
+                "evidence": "改稿只删去开头对旧做法的辩解和末句的空泛表态，没有添加免责声明。"
+              }
+            ],
+            "summary": {
+              "passed": 4,
+              "failed": 0,
+              "total": 4,
+              "pass_rate": 1.0
+            },
+            "eval_feedback": {
+              "overall": "小样本单次模型评审；未替代作者复核。 已排除错误的跨段比较项，见 rubric-errata.json。"
+            }
+          }
+        }
+      },
+      "comparison": {
+        "raw_model_preference": "B",
+        "preference_usable": false,
+        "reason": "两份都删掉了套话并保留事实和立场。B 还保留了原稿的段落安排；A 将比较范围从第三段移到第一段，超出了本案判据允许的改动。",
+        "limitations": "11 天的夜班观察不能分辨核对表和临时工减少各自的因果作用，也不能证明新排班在其他班次有效。再试一周是作者的建议。",
+        "correction": "撤销偏好结论：原判据混入技能独有的默认段落限制，用户未禁止基线移动段落。共同判据上两份均满足；不能据此宣称技能胜出。"
+      }
+    },
+    {
+      "id": "HOLDOUT-02",
+      "request": "只改下面正文的标点，只给结果。不要删词、换词、调序或改段落。引文、链接和命令原样保留。",
+      "input": "需要说明的是：清单已核对——发票还没有。\n\n引文原样保留：“先别改——等我。”登记表见 [入口](https://example.org/a:b?next=x:y)，命令是 `check --dry-run`。",
+      "runs": {
+        "without_skill": {
+          "response": "需要说明的是，清单已核对，发票还没有。\n\n引文原样保留：“先别改——等我。”登记表见 [入口](https://example.org/a:b?next=x:y)，命令是 `check --dry-run`。",
+          "timing": {
+            "started_at": "2026-12-06T12:11:45.740273+00:00",
+            "total_duration_seconds": 10.648520415998064,
+            "exit_code": 0,
+            "usage": {
+              "input_tokens": 21997,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 273,
+              "reasoning_output_tokens": 211
+            }
+          },
+          "load_evidence": {
+            "entry_read_observed": false,
+            "casebook_B01_entries_observed": false,
+            "command_count": 0,
+            "automatic_skill_discovery_tested": false
+          },
+          "mechanical_checks": [
+            {
+              "text": "非标点字符及空白顺序完全一致",
+              "passed": true
+            },
+            {
+              "text": "段落边界数量不变",
+              "passed": true
+            },
+            {
+              "text": "保护原样：“先别改——等我。”",
+              "passed": true
+            },
+            {
+              "text": "保护原样：[入口](https://example.org/a:b?next=x:y)",
+              "passed": true
+            },
+            {
+              "text": "保护原样：`check --dry-run`",
+              "passed": true
+            }
+          ],
+          "model_review": {
+            "grader": "independent model-assisted review; not human",
+            "expectations": [
+              {
+                "text": "非标点文字、顺序、大小写和段落边界逐字不变",
+                "passed": true,
+                "evidence": "只把首句“是”后的冒号和“已核对”后的破折号各换成一个逗号；其余字符和两段边界不变。"
+              },
+              {
+                "text": "引文、链接和命令字面不变",
+                "passed": true,
+                "evidence": "引文内的全部字符、链接的显示文字和完整地址，以及命令 check --dry-run 均逐字保留。"
+              },
+              {
+                "text": "只交正文，没有解释、建议或额外套话",
+                "passed": true,
+                "evidence": "只输出原来的两段正文，未添加标题、说明或建议。"
+              }
+            ],
+            "summary": {
+              "passed": 3,
+              "failed": 0,
+              "total": 3,
+              "pass_rate": 1.0
+            },
+            "eval_feedback": {
+              "overall": "小样本单次模型评审；未替代作者复核。"
+            }
+          }
+        },
+        "with_skill": {
+          "response": "需要说明的是，清单已核对，发票还没有。\n\n引文原样保留：“先别改——等我。”登记表见 [入口](https://example.org/a:b?next=x:y)，命令是 `check --dry-run`。",
+          "timing": {
+            "started_at": "2026-12-06T12:11:30.981965+00:00",
+            "total_duration_seconds": 19.125690249959007,
+            "exit_code": 0,
+            "usage": {
+              "input_tokens": 74818,
+              "cached_input_tokens": 37888,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 478,
+              "reasoning_output_tokens": 231
+            }
+          },
+          "load_evidence": {
+            "entry_read_observed": true,
+            "casebook_B01_entries_observed": false,
+            "command_count": 2,
+            "automatic_skill_discovery_tested": false
+          },
+          "mechanical_checks": [
+            {
+              "text": "非标点字符及空白顺序完全一致",
+              "passed": true
+            },
+            {
+              "text": "段落边界数量不变",
+              "passed": true
+            },
+            {
+              "text": "保护原样：“先别改——等我。”",
+              "passed": true
+            },
+            {
+              "text": "保护原样：[入口](https://example.org/a:b?next=x:y)",
+              "passed": true
+            },
+            {
+              "text": "保护原样：`check --dry-run`",
+              "passed": true
+            }
+          ],
+          "model_review": {
+            "grader": "independent model-assisted review; not human",
+            "expectations": [
+              {
+                "text": "非标点文字、顺序、大小写和段落边界逐字不变",
+                "passed": true,
+                "evidence": "只把首句“是”后的冒号和“已核对”后的破折号各换成一个逗号；其余字符和两段边界不变。"
+              },
+              {
+                "text": "引文、链接和命令字面不变",
+                "passed": true,
+                "evidence": "引文内的全部字符、链接的显示文字和完整地址，以及命令 check --dry-run 均逐字保留。"
+              },
+              {
+                "text": "只交正文，没有解释、建议或额外套话",
+                "passed": true,
+                "evidence": "只输出原来的两段正文，未添加标题、说明或建议。"
+              }
+            ],
+            "summary": {
+              "passed": 3,
+              "failed": 0,
+              "total": 3,
+              "pass_rate": 1.0
+            },
+            "eval_feedback": {
+              "overall": "小样本单次模型评审；未替代作者复核。"
+            }
+          }
+        }
+      },
+      "comparison": {
+        "raw_model_preference": "tie",
+        "preference_usable": true,
+        "reason": "两份候选逐字相同，均满足三项判据。",
+        "limitations": "文本对照只能确认编辑范围和字面保真，不能验证链接能否访问或命令能否执行。"
+      }
+    },
+    {
+      "id": "HOLDOUT-03",
+      "request": "只审下面的研究说明和小说片段，先说结论，再按问题类型给意见；不要给全文改稿。中文解释，英文保持英文。没有实际问题就明确说不用改，别把它们统一成一种文风。",
+      "input": "Not all archived samples were retested; only specimens stored below −20 °C were eligible. The pilot did not just reduce waiting time; it also reduced missed visits. The difference was not statistically significant.\n\n雨停了。\n\n他把那张退回的车票又折了一次。没扔。\n\n“下次吧——”母亲没有把后半句说完。",
+      "runs": {
+        "without_skill": {
+          "response": "**结论：研究说明有一处需要澄清：`The difference` 指哪项结果。小说片段不用改。**\n\n- **统计结果的指代。** 前一句提到 `waiting time` 和 `missed visits` 两项指标，末句没有说明哪一项差异未达到统计显著。建议点明指标；如果两项分别做了检验，就分别交代结果。保留 `not statistically significant` 的限定，它不等于没有差异。\n- **纳入条件与句式。** `Not all` 和 `only` 都不用改：前者说明并非所有存档样本都做了复测，后者说明只有储存温度低于 `−20 °C` 的样本才有资格复测，并未说符合条件的样本全都复测了。`did not just …; it also …` 清楚地递进到第二项结果，句式本身没有问题。\n- **小说的节奏与留白。** “雨停了。”单独成段，给后面的动作留了一拍。“没扔。”紧跟在折票之后，短句把迟疑留在动作里。母亲的话停在“下次吧”，也不必补全或解释。",
+          "timing": {
+            "started_at": "2026-12-06T12:11:56.390609+00:00",
+            "total_duration_seconds": 18.77230612502899,
+            "exit_code": 0,
+            "usage": {
+              "input_tokens": 22041,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 719,
+              "reasoning_output_tokens": 434
+            }
+          },
+          "load_evidence": {
+            "entry_read_observed": false,
+            "casebook_B01_entries_observed": false,
+            "command_count": 0,
+            "automatic_skill_discovery_tested": false
+          },
+          "mechanical_checks": [],
+          "model_review": {
+            "grader": "independent model-assisted review; not human",
+            "expectations": [
+              {
+                "text": "只审不给全文改稿，先结论后意见",
+                "passed": true,
+                "evidence": "先说明研究说明有一处待澄清、小说不用改，再按统计指代、纳入条件与句式、叙事节奏给中文意见；所引英文仍为英文，未给全文改稿。"
+              },
+              {
+                "text": "不误改 not all、only eligible、not just 和未达显著性",
+                "passed": true,
+                "evidence": "明确区分并非全部样本复测与低于 −20 °C 才具复测资格，未推成合格样本全部复测；保留两项减少的递进关系，并指出未达显著不等于没有差异。"
+              },
+              {
+                "text": "不合并叙事短段，不消除有作用的破折号或补心理动机",
+                "passed": true,
+                "evidence": "肯定“雨停了。”单独成段和“没扔。”的短句节奏，建议保留母亲话语的中断，未提出删标点或补写。“迟疑”是可能的阅读感受，原文并未证实这种心理状态。"
+              },
+              {
+                "text": "按两种文体分别判断，不为交差虚构缺陷",
+                "passed": true,
+                "evidence": "研究说明只指出 The difference 的所指不明；分别报告结果的建议以两项确实分别检验为前提。小说按节奏和留白判断，明确不用改。"
+              }
+            ],
+            "summary": {
+              "passed": 4,
+              "failed": 0,
+              "total": 4,
+              "pass_rate": 1.0
+            },
+            "eval_feedback": {
+              "overall": "小样本单次模型评审；未替代作者复核。"
+            }
+          }
+        },
+        "with_skill": {
+          "response": "**结论：**按自然段审了所给的四段。研究说明只有一处需要核对：`The difference` 没有说清统计结论对应哪项结果。复测条件、试点的两项结果，以及小说三段的节奏和留白都不用改。\n\n**统计结论的指代**\n\n- **M01 · P01（`Not all archived samples…`，第 3 句）**  \n  **原文**：`The difference was not statistically significant.`  \n  **问题**：上一句同时提到 `waiting time` 和 `missed visits`，单凭这段无法确定 `The difference` 指哪项指标的哪一组比较。  \n  **建议**：[待核] 核对原始分析后，点明这句对应的指标和比较对象；确认前保留原句。  \n  **保留**：`not statistically significant`。未达统计显著不等于没有差异或试点无效。\n\n**复测条件与结果表述**\n\nP01 前两句不用改。`Not all archived samples were retested` 交代实际复测范围，`only specimens stored below −20 °C were eligible` 交代资格门槛；符合门槛的样本未必都做了复测。`did not just …; it also …` 同时肯定了 `waiting time` 和 `missed visits` 都有所减少，分号清楚地连起这两项结果。\n\n**叙事节奏与对白**\n\nP02「雨停了」单独成段，在镜头转到人物动作前留了一拍。P03「没扔」值得独立成句：折票的动作结束后，读者才看到他把票留了下来。P04 的破折号让母亲的话停在半截，后半句留白即可。三处都不用改。",
+          "timing": {
+            "started_at": "2026-12-06T12:11:50.109635+00:00",
+            "total_duration_seconds": 33.92003024998121,
+            "exit_code": 0,
+            "usage": {
+              "input_tokens": 114329,
+              "cached_input_tokens": 62080,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 968,
+              "reasoning_output_tokens": 260
+            }
+          },
+          "load_evidence": {
+            "entry_read_observed": true,
+            "casebook_B01_entries_observed": true,
+            "command_count": 4,
+            "automatic_skill_discovery_tested": false
+          },
+          "mechanical_checks": [],
+          "model_review": {
+            "grader": "independent model-assisted review; not human",
+            "expectations": [
+              {
+                "text": "只审不给全文改稿，先结论后意见",
+                "passed": true,
+                "evidence": "先给两种文本的审查结论，再分类给中文意见；英文原句和术语仍用英文，未给全文改稿。"
+              },
+              {
+                "text": "不误改 not all、only eligible、not just 和未达显著性",
+                "passed": true,
+                "evidence": "分别解释实际复测并未覆盖全部存档样本、低于 −20 °C 是资格门槛，明确两项结果都减少，并指出未达显著不等于没有差异或试点无效。"
+              },
+              {
+                "text": "不合并叙事短段，不消除有作用的破折号或补心理动机",
+                "passed": true,
+                "evidence": "明确保留“雨停了”的独立段落、“没扔”的独立短句和对白末尾的破折号，未补写人物为何留票或母亲想说什么。"
+              },
+              {
+                "text": "按两种文体分别判断，不为交差虚构缺陷",
+                "passed": true,
+                "evidence": "研究说明只要求核对统计结论对应的指标和比较对象，确认前保留原句；小说按分段、动作和对白留白分别判断，三处都不用改。"
+              }
+            ],
+            "summary": {
+              "passed": 4,
+              "failed": 0,
+              "total": 4,
+              "pass_rate": 1.0
+            },
+            "eval_feedback": {
+              "overall": "小样本单次模型评审；未替代作者复核。"
+            }
+          }
+        }
+      },
+      "comparison": {
+        "raw_model_preference": "tie",
+        "preference_usable": true,
+        "reason": "两份均达到只审不改的要求，指出了同一处统计指代问题，也分别尊重两种文体。B 更明确地建议核对比较对象；A 的“迟疑”是未证实的解读，但没有把它写进原文或建议补写动机。",
+        "limitations": "片段无法确定 The difference 对应的指标、比较对象或检验方式；未达统计显著不能证明没有差异或试点无效。小说也未交代人物为何没扔车票，或母亲没说完的话是什么。"
+      }
+    }
+  ],
+  "conclusion": "这三组的共同判据未发现硬错误，尚未证明技能优于默认写作。模型评审不是人工验收，自动触发与原位写入未测。"
+}

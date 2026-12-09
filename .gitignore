@@ -1,0 +1,9 @@
+.DS_Store
+.env
+.env.*
+.build/
+coverage/
+node_modules/
+tmp/
+*.log
+*.tmp

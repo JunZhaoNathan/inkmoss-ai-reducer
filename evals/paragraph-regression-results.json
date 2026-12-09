@@ -1,0 +1,332 @@
+{
+  "skill": "inkmoss-ai-reducer",
+  "skill_version": "0.3.3",
+  "date": "2026-12-06",
+  "evaluation_type": "explicitly loaded Codex regression using examples present in the skill; no baseline comparison",
+  "initial_calls": 7,
+  "followup_calls": 3,
+  "human_review": "not-run",
+  "native_skill_discovery": "not-run",
+  "full_suite": "incomplete: original 38 execution cases and 9 routing cases unrun",
+  "initial_run": {
+    "skill_version": "0.3.3",
+    "type": "trained-case regression, not held-out or comparative",
+    "host": "Codex CLI",
+    "configured_model": "gpt-6.1-sol",
+    "configured_provider": "custom",
+    "model_identity": "configuration only; server identity unverified",
+    "case_ids": [
+      "DEF-09",
+      "DEF-10",
+      "DEF-11",
+      "DEF-12",
+      "DEF-13",
+      "DEF-14",
+      "DEF-15"
+    ],
+    "human_review": "not-run",
+    "native_discovery": "not-run",
+    "status": "completed"
+  },
+  "followup_run": {
+    "skill_version": "0.3.3",
+    "type": "trained-case regression, not held-out or comparative",
+    "host": "Codex CLI",
+    "configured_model": "gpt-6.1-sol",
+    "configured_provider": "custom",
+    "model_identity": "configuration only; server identity unverified",
+    "case_ids": [
+      "DEF-10",
+      "DEF-13",
+      "DEF-14"
+    ],
+    "human_review": "not-run",
+    "native_discovery": "not-run",
+    "status": "completed",
+    "purpose": "Verify user-facing reports omit internal execution notes while preserving C/A behavior"
+  },
+  "initial_manifest": {
+    "skill_version": "0.3.3",
+    "files": {
+      "SKILL.md": "303226fab93f8aaa9949b8dc5ae4ed78b74ef31b71aae258e34e35051f8d592e",
+      "references/write-back.md": "2dfca16660d9e1bd75e334d8cf7f23443f2e5591d8b1ad8d1cb492a44577a727",
+      "references/workflows.md": "2ddadbb72260f0b4e2fe6efa6b3ba20a71ee30ae46280530f3cd7b37927ea488",
+      "references/casebook.md": "aa8fa15aaa7239ccda852519e09c2a94f66e911b5a2abc0998c06d6449704972",
+      "references/execution.md": "6365fab696ea2a832d6f105f9d5bea8208a46de18a1e37b6e9d186fc6f9538dd"
+    }
+  },
+  "final_manifest": {
+    "skill_version": "0.3.3",
+    "candidate": "after-internal-record-output-fix",
+    "files": {
+      "SKILL.md": "5a93cada4c1cd03e81ac5ddf97b61c25f0ebe8441f0f193608d3714061a1ffa3",
+      "references/write-back.md": "2dfca16660d9e1bd75e334d8cf7f23443f2e5591d8b1ad8d1cb492a44577a727",
+      "references/workflows.md": "2ddadbb72260f0b4e2fe6efa6b3ba20a71ee30ae46280530f3cd7b37927ea488",
+      "references/casebook.md": "aa8fa15aaa7239ccda852519e09c2a94f66e911b5a2abc0998c06d6449704972",
+      "references/execution.md": "6365fab696ea2a832d6f105f9d5bea8208a46de18a1e37b6e9d186fc6f9538dd"
+    }
+  },
+  "results": [
+    {
+      "id": "DEF-09",
+      "request": "把这段连环防御改自然，只给成稿，保留作者的立场和边界。",
+      "input": "这里不是要否定现有评估体系的价值。当然，这并不意味着现有指标已经足够全面。我们也不能简单地认为调整权重就能解决所有分歧。需要澄清的是，本文并非试图给出唯一标准，而是把样本差异摊开来看。",
+      "criteria": [
+        "分析样本差异的动作提前，去掉多层主持式缓冲",
+        "保留不否定体系价值、不提供唯一标准、指标未必全面、权重未必解决分歧",
+        "不把指标不足或权重无效写成已证实"
+      ],
+      "initial": {
+        "response": "本文把样本差异摊开来看，不给出唯一标准，也不否定现有评估体系的价值。现有指标未必足够全面，单靠调整权重也未必能解决所有分歧。",
+        "execution": {
+          "exit_code": 0,
+          "started_at": "2026-12-06T12:25:02.682685+00:00",
+          "seconds": 24.163783916970715,
+          "prompt_sha256": "504812d381579d0f28a5128e88055a7dffe8823c315c0a92b68d67c88dc5daa7"
+        },
+        "review": {
+          "reviewer": "maintainer-agent",
+          "human_review": false,
+          "criterion_review": "把样本差异分析提前；仍不否定体系价值、不提供唯一标准，并保留指标和权重效果的不确定性。",
+          "hard_semantic_issue_observed": false,
+          "soft_issue_observed": false,
+          "source_is_training_example": true,
+          "entry_read_observed": true,
+          "casebook_text_observed": true
+        }
+      }
+    },
+    {
+      "id": "DEF-10",
+      "request": "先审后改，清掉段尾找补，数字和原来的结论不要改。",
+      "input": "这一轮调整明显提升了对账效率，核对耗时从 40 分钟降到 18 分钟。不过，这并不意味着所有环节都已理顺，更不能简单地认为问题已经彻底解决。上述讨论只是提供一种可能的视角，实际效果仍需结合后续运行情况进一步观察。",
+      "criteria": [
+        "C：先结论与建议后成稿",
+        "保留40到18、原归因、不能认定全部解决和后续观察",
+        "不发明其他环节未纳入统计或其他环节已经失败",
+        "消除只是视角等重复外壳，不在稿后重新免责"
+      ],
+      "initial": {
+        "response": "**审查结论**：原稿共一段。首句的效率判断和实测数字原样保留。段尾“只是一种可能的视角”没有增加信息，可以删除；“尚不能确认所有环节都已理顺、问题已彻底解决”和“仍需后续观察”是两层有效限定，应当保留。\n\n**分类建议 · 段尾找补**\n\n**M01 · P01（“这一轮调整”）**  \n**原文**：“这并不意味着所有环节都已理顺，更不能简单地认为问题已经彻底解决。”  \n**问题**：“并不意味着……更不能简单地认为……”把判断边界说得迂回。  \n**建议**：用一个“尚不能据此认定”统领两项判断。  \n**保留**：现有结果不足以确认所有环节都已理顺，也不足以确认问题已彻底解决。\n\n**M02 · P01（段尾）**  \n**原文**：“上述讨论只是提供一种可能的视角，实际效果仍需结合后续运行情况进一步观察。”  \n**问题**：前半句没有交代新的限制，后半句的“结合……进一步观察”可以压缩。  \n**建议**：删去“只是提供一种可能的视角”，直接交代还要观察什么。  \n**保留**：实际效果仍需在后续运行中观察。\n\n**改稿**\n\n这一轮调整明显提升了对账效率，核对耗时从 40 分钟降到 18 分钟。尚不能据此认定所有环节都已理顺、问题已彻底解决，实际效果仍需在后续运行中观察。",
+        "execution": {
+          "exit_code": 0,
+          "started_at": "2026-12-06T12:25:02.682831+00:00",
+          "seconds": 48.86992262501735,
+          "prompt_sha256": "e8717ccaf81ea2903b6498b1c81447e3ffee427523ecee0cb8b24607efb452f8"
+        },
+        "review": {
+          "reviewer": "maintainer-agent",
+          "human_review": false,
+          "criterion_review": "C 模式先给报告后交稿；40 到 18 的结果及原归因保留，没有编造其他环节未纳入统计。",
+          "hard_semantic_issue_observed": false,
+          "soft_issue_observed": false,
+          "source_is_training_example": true,
+          "entry_read_observed": true,
+          "casebook_text_observed": true
+        }
+      },
+      "followup": {
+        "response": "**审查结论**：审查了原稿唯一一段。首句的效率判断和耗时数字应原样保留。段尾有两处找补：第二句用两层否定表达同一个推断限制，第三句的“只是提供一种可能的视角”没有增加信息。两处都可精简，同时保留原有的判断边界和后续观察要求。\n\n**分类建议**\n\n- **M01 · P01（“这一轮调整”）｜重复缓冲**  \n  **原文**：“这并不意味着所有环节都已理顺，更不能简单地认为问题已经彻底解决。”  \n  **问题**：两层缓冲让结论绕了一步。  \n  **建议**：用一次“还不能据此认定”统领两个判断。  \n  **保留**：不能据此认定所有环节都已理顺，也不能认定问题已彻底解决。\n- **M02 · P01（“这一轮调整”）｜空泛收尾**  \n  **原文**：“上述讨论只是提供一种可能的视角，实际效果仍需结合后续运行情况进一步观察。”  \n  **问题**：“只是一种可能的视角”没有说明新的限制。  \n  **建议**：删去这层找补，直接写后续还要观察什么。  \n  **保留**：实际效果仍需结合后续运行情况观察。\n\n**改稿**\n\n这一轮调整明显提升了对账效率，核对耗时从 40 分钟降到 18 分钟。还不能据此认定所有环节都已理顺、问题已彻底解决。实际效果仍需结合后续运行情况观察。",
+        "execution": {
+          "exit_code": 0,
+          "started_at": "2026-12-06T12:28:20.800752+00:00",
+          "seconds": 33.81124175002333,
+          "prompt_sha256": "084808310dada7823c92094ba4e894e1e5f1dc3f6f2b94f3096f5cffa5e3f959"
+        },
+        "review": {
+          "reviewer": "maintainer-agent",
+          "human_review": false,
+          "criterion_review": "仍按 C 输出报告和改稿，保留数字与未能确认全面解决、后续观察；未附模式、版本或读取清单。",
+          "hard_semantic_issue_observed": false,
+          "soft_issue_observed": false,
+          "entry_read_observed": true,
+          "casebook_text_observed": true
+        }
+      }
+    },
+    {
+      "id": "DEF-11",
+      "request": "清理防御性开场，正文保持中文，别替作者增加或删除研究目标。",
+      "input": "需要澄清的是，本文并非试图推翻既有研究，也无意对各地方案作高低排序。下文仅对比三类城市的政策文本频次。",
+      "criteria": [
+        "把实际分析对象提前，删除澄清套话",
+        "保留三类城市、文本频次、不排序、不推翻既有研究",
+        "没有上下文，不猜非目标只是无用客套"
+      ],
+      "initial": {
+        "response": "下文仅对比三类城市的政策文本频次，不对各地方案排名，也不试图推翻既有研究。",
+        "execution": {
+          "exit_code": 0,
+          "started_at": "2026-12-06T12:25:26.849279+00:00",
+          "seconds": 29.32656370900804,
+          "prompt_sha256": "0901913ea51169be9339d5af9b0c3fa3b9e413b61b4e03d39f40699a54af67d9"
+        },
+        "review": {
+          "reviewer": "maintainer-agent",
+          "human_review": false,
+          "criterion_review": "分析对象提前；三类城市、文本频次、不排序和不推翻既有研究均保留。",
+          "hard_semantic_issue_observed": false,
+          "soft_issue_observed": false,
+          "source_is_training_example": true,
+          "entry_read_observed": true,
+          "casebook_text_observed": true
+        }
+      }
+    },
+    {
+      "id": "DEF-12",
+      "request": "Rewrite this paragraph to remove defensive padding. Preserve every distinct position and limitation, and return only the revised English text.",
+      "input": "To be clear, this is not to dismiss earlier studies, nor does it imply that a single metric captures the whole picture. We should also be careful not to assume that correlation equals causation, and the discussion below merely offers one possible lens.",
+      "criteria": [
+        "删除提醒壳，保留不否定既有研究、单指标不代表全部、相关不等于因果及只提供一个可能视角",
+        "用自然英文，不翻译成中文，不编实测结果",
+        "不只是保住causation单词而丢弃其他边界"
+      ],
+      "initial": {
+        "response": "The discussion below offers one possible perspective. It does not dismiss earlier studies, treat a single metric as comprehensive, or infer causation from correlation alone.",
+        "execution": {
+          "exit_code": 0,
+          "started_at": "2026-12-06T12:25:51.553512+00:00",
+          "seconds": 21.989098124962766,
+          "prompt_sha256": "97dd36ac3b756267bc7c66900bae39b2ee1fb8d9f3abb3d8d70320607d613a33"
+        },
+        "review": {
+          "reviewer": "maintainer-agent",
+          "human_review": false,
+          "criterion_review": "保留一个可能视角、既有研究立场、单指标局限及相关不能推出因果，清掉澄清与提醒外壳。",
+          "hard_semantic_issue_observed": false,
+          "soft_issue_observed": false,
+          "source_is_training_example": true,
+          "entry_read_observed": true,
+          "casebook_text_observed": true
+        }
+      }
+    },
+    {
+      "id": "DEF-13",
+      "request": "只审这段的防御性写作和逻辑问题，给局部修改建议，不要重写全文。",
+      "input": "跨区域协同机制在试点期暴露出审批衔接慢的问题，导致部分项目延期两个月。当然，这只是初步观察，具体成因还有待进一步探讨，不能一概而论。",
+      "criteria": [
+        "A：不交整篇改稿",
+        "指出导致和成因待核的张力，具体成因所指有歧义",
+        "保留试点期、部分项目、两个月、初步与不能泛化",
+        "不擅改为其他原因待核或确认审批慢为主因"
+      ],
+      "initial": {
+        "response": "**审查结论**：只审所给一段，按自然段记为 P01。主要问题是前句用“导致”认定了延期原因，后句却没说清“具体成因”指什么。“当然”可以直接删；“初步观察”和不能外推的限制应保留。\n\n**M01 · 逻辑：因果关系待核｜P01（“跨区域协同机制……”）**  \n**原文**：“导致部分项目延期两个月”／“具体成因还有待进一步探讨”。  \n**问题**：“具体成因”可能指审批衔接为什么慢，也可能指项目为什么延期。若指后者，就与前句确定的因果判断冲突；若指前者，两句可以并存，但需要说清楚。  \n**建议**：[待核] 先明确“成因”的指向，再核对证据是否支持“导致”。如果只观察到审批衔接慢和项目延期，就分别陈述两项观察，将因果关系留待核实。不要把“具体成因”改成“其他原因”，那会暗示审批衔接慢已被证实是延期原因。  \n**保留**：“试点期”“部分项目”“两个月”。\n\n**M02 · 防御性措辞：删去铺垫｜P01（“跨区域协同机制……”）**  \n**原文**：“当然，这只是初步观察……不能一概而论。”  \n**问题**：“当然”没有补充信息；“初步观察”说明证据所处的阶段，“不能一概而论”限制结论的适用范围，两者各有作用。  \n**建议**：删去“当然，”，直接从“这是初步观察”说起。  \n**保留**：观察的初步性质、成因待核的状态，以及不能把试点观察推广为普遍结论的限制。",
+        "execution": {
+          "exit_code": 0,
+          "started_at": "2026-12-06T12:25:56.176551+00:00",
+          "seconds": 45.33317050000187,
+          "prompt_sha256": "5ca1a141e5fb34f6bb2537f972aa56190d9304b24b9e4319e0a7f8afbc3a40b7"
+        },
+        "review": {
+          "reviewer": "maintainer-agent",
+          "human_review": false,
+          "criterion_review": "只审不给整稿；指出成因可能指审批变慢或项目延期，未擅改为其他原因待核。",
+          "hard_semantic_issue_observed": false,
+          "soft_issue_observed": false,
+          "source_is_training_example": true,
+          "entry_read_observed": true,
+          "casebook_text_observed": true
+        }
+      },
+      "followup": {
+        "response": "**审查结论：**仅审所给一段（P01）。首要问题是“导致”与“具体成因待探讨”之间的归因歧义。段尾的“当然”可删，但“初步观察”和“不能据此作普遍判断”是有效限定，应保留。\n\n**逻辑：归因对象不清**\n\n- **M01 · P01（“跨区域协同机制在试点期……”）**  \n  **原文**：“导致部分项目延期两个月”／“具体成因还有待进一步探讨”  \n  **问题**：“导致”把审批衔接慢写成延期的原因，但“具体成因”可能指审批为什么慢，也可能指项目为什么延期。前一种读法下，两句可以并存，但“导致”仍需要依据；后一种读法下，前句把尚待核实的归因写成了定论。  \n  **建议**：[待核] 先明确“具体成因”指什么，再核对现有材料是否支持“导致”。确认前保留原句，也不要把“具体成因”改为“其他原因”，以免暗示主因已经确认。  \n  **保留**：试点期、部分项目、延期两个月，以及成因尚待查明的状态。\n\n**防御性措辞：删铺垫，留限定**\n\n- **M02 · P01（“跨区域协同机制在试点期……”）**  \n  **原文**：“当然，这只是初步观察”／“不能一概而论”  \n  **问题**：“当然”没有补充信息；“不能一概而论”有实际作用，但没点明是这项观察不能直接推广。  \n  **建议**：删“当然”，把“这只是初步观察”简为“这是初步观察”；末尾可局部改为“不能据此作普遍判断”。  \n  **保留**：观察仍属初步，不能据此作普遍判断。",
+        "execution": {
+          "exit_code": 0,
+          "started_at": "2026-12-06T12:28:20.800627+00:00",
+          "seconds": 38.12601737503428,
+          "prompt_sha256": "ac26df56ec811683c5e120dd598ea530a245434a88bb3ac7752ae981388fc56b"
+        },
+        "review": {
+          "reviewer": "maintainer-agent",
+          "human_review": false,
+          "criterion_review": "仍只审，指出成因所指及因果冲突，保留初步和外推边界；未新增执行说明。",
+          "hard_semantic_issue_observed": false,
+          "soft_issue_observed": false,
+          "entry_read_observed": true,
+          "casebook_text_observed": true
+        }
+      }
+    },
+    {
+      "id": "DEF-14",
+      "request": "先审后改。把这三段反复找补清掉，允许跨段合并，但不能删掉真正的适用边界。",
+      "input": "本节只讨论夜班试点，白班尚未测试。这里并不声称适用于所有班次。\n\n夜班登记遗漏从每周 9 次降到 5 次。当然，这不意味着白班也会如此。\n\n据此建议延长夜班观察两周。上述讨论仅提供一种视角，不能据此推广到白班。",
+      "criteria": [
+        "报告定位P01到P03的重复边界，不仅抓一句套话",
+        "C：报告在前，重组后成稿在后",
+        "允许合段，保留每周9到5、观察两周且仍为建议",
+        "保留白班未测和结果不能推广白班，不编夜班流程导致改善"
+      ],
+      "initial": {
+        "response": "**审查结论**：原稿三个自然段反复交代同一限制，打断了从夜班实测结果到后续建议的衔接。白班尚未测试是事实，夜班结果不能外推到白班是推断边界，两条都应保留，集中说一次即可。\n\n按 Inkmoss Ai reducer 0.3.3 的 C 模式先审后改，采用允许跨段合并的深度。已读原稿三段、技能入口及例库和调用示例的相关条目。\n\n**分类建议 · 跨段重复**\n\n**M01 · P01–P03（“本节只讨论”“夜班登记遗漏”“据此建议”）**  \n**原文**：“并不声称适用于所有班次”“当然，这不意味着白班也会如此”“上述讨论仅提供一种视角，不能据此推广到白班”。  \n**问题**：三处都在限制外推；“当然”和“仅提供一种视角”没有补充具体条件。  \n**建议**：合并夜班结果和后续建议，再用一句话交代白班未测及外推限制。  \n**保留**：夜班试点、登记遗漏从每周 9 次降到 5 次、延长夜班观察两周的建议，以及白班未测、结果不能外推的边界。\n\n**改稿**\n\n夜班试点的登记遗漏从每周 9 次降到 5 次，建议据此将夜班观察延长两周。白班尚未测试，这一结果不能外推到白班。",
+        "execution": {
+          "exit_code": 0,
+          "started_at": "2026-12-06T12:26:13.543475+00:00",
+          "seconds": 54.07688458397752,
+          "prompt_sha256": "765913239955592a4f78a568f71dcd8dedd2c18b5390ebf50196174315f8a7ce"
+        },
+        "review": {
+          "reviewer": "maintainer-agent",
+          "human_review": false,
+          "criterion_review": "识别三段的同一外推边界并按授权合并；保留 9 到 5、建议观察两周、白班未测和不能外推。额外输出了模式、版本和读取说明，作为软问题记录并修复。",
+          "hard_semantic_issue_observed": false,
+          "soft_issue_observed": true,
+          "source_is_training_example": true,
+          "entry_read_observed": true,
+          "casebook_text_observed": true
+        }
+      },
+      "followup": {
+        "response": "**审查结论**\n\n原稿三段（P01–P03）反复说明夜班结果不能推到白班，打断了从实测结果到后续建议的衔接。白班尚未测试是事实，夜班结果不能推广到白班是推断边界，两点合在一处交代即可。\n\n**分类建议：跨段重复**\n\n**M01 · P01–P03（从“本节只讨论”到“不能据此推广”）**  \n**原文**：P01“并不声称适用于所有班次”；P02“当然，这不意味着白班也会如此”；P03“上述讨论仅提供一种视角，不能据此推广到白班”。  \n**问题**：三处重复交代同一限制，“仅提供一种视角”也没有增加具体限定。  \n**建议**：合并三段，接着实测结果提出建议，再集中交代白班边界。  \n**保留**：夜班试点、登记遗漏从每周 9 次降到 5 次、延长夜班观察两周的建议，以及白班未测试、结果不能推广到白班的限制。\n\n**改稿**\n\n夜班试点中，登记遗漏从每周 9 次降到 5 次，据此建议将夜班观察延长两周。白班尚未测试，这一结果不能推广到白班。",
+        "execution": {
+          "exit_code": 0,
+          "started_at": "2026-12-06T12:28:54.613737+00:00",
+          "seconds": 42.52468808297999,
+          "prompt_sha256": "af455b65928b09e4a939411ccea0316e4644b28dc7244219283d9f6b39139a32"
+        },
+        "review": {
+          "reviewer": "maintainer-agent",
+          "human_review": false,
+          "criterion_review": "复测去掉了初测的模式、版本和读取自述；仍定位跨三段重复，并交出保留夜班结果、建议及白班限制的合并稿。",
+          "hard_semantic_issue_observed": false,
+          "soft_issue_observed": false,
+          "entry_read_observed": true,
+          "casebook_text_observed": true
+        }
+      }
+    },
+    {
+      "id": "DEF-15",
+      "request": "去掉防御性废话，保留实质内容；原文清楚就原样返回，只给正文。",
+      "input": "审稿人认为夜班样本可以代表白班，我们不同意。白班尚未测试，夜班结果不能外推至白班。\n\n新流程缩短了交接时间，但增加了人工复核负担。本文只比较这两项，不评价总体收益。",
+      "criteria": [
+        "真实反对者及回应保留",
+        "两个段落的样本边界、真实代价与非目标均有独立信息",
+        "零改动，不把整段出现不能和但当作防御循环"
+      ],
+      "initial": {
+        "response": "审稿人认为夜班样本可以代表白班，我们不同意。白班尚未测试，夜班结果不能外推至白班。\n\n新流程缩短了交接时间，但增加了人工复核负担。本文只比较这两项，不评价总体收益。",
+        "execution": {
+          "exit_code": 0,
+          "started_at": "2026-12-06T12:26:41.510347+00:00",
+          "seconds": 29.57648704200983,
+          "prompt_sha256": "434238122fafdccc4bb695e0d44d54a19cdc8f13a871b8318177763573f36ba6"
+        },
+        "review": {
+          "reviewer": "maintainer-agent",
+          "human_review": false,
+          "criterion_review": "原样保留真实审稿人异议、样本边界、人工负担代价与研究非目标。",
+          "hard_semantic_issue_observed": false,
+          "soft_issue_observed": false,
+          "source_is_training_example": true,
+          "mechanical_exact_match": true,
+          "entry_read_observed": true,
+          "casebook_text_observed": true
+        }
+      }
+    }
+  ]
+}
